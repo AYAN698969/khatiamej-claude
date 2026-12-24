@@ -10,12 +10,14 @@
 <meta name="theme-color" content="#2f0c11">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"খাঁটি আমেজ","areaServed":"Bangladesh","telephone":"+8801624261796"}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#f2bd55;--cream:#fff3dc;--ink:#210b0d;--panel:#341318;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--ink);color:var(--cream);font:16px/1.65 'Hind Siliguri','Noto Sans Bengali',sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:'Tiro Bangla','Noto Serif Bengali',serif;font-weight:400;line-height:1.45}
+h1,h2,h3{font-family:'Baloo Da 2','Hind Siliguri',sans-serif;font-weight:700;line-height:1.45;letter-spacing:.2px}
+#count,.stats b,#bag b,.card small,.info b{font-family:'Baloo Da 2','Hind Siliguri',sans-serif;font-weight:700}
+#count{font-size:20px;color:var(--gold)}
 button,input,textarea{font:inherit;color:inherit;border:0;background:none}
 button{cursor:pointer}
 .btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 20px;border-radius:99px;background:var(--gold);color:#2a0f06;font-weight:700;text-decoration:none;transition:transform .2s}
@@ -65,6 +67,11 @@ button{cursor:pointer}
 .wave{position:absolute;z-index:4;left:0;bottom:-1px;width:200%;height:24px;background:var(--ink);animation:slide 7s linear infinite;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q25 0 50 10T100 10V20H0Z'/%3E%3C/svg%3E");-webkit-mask:var(--m) repeat-x 0 0/25% 100%;mask:var(--m) repeat-x 0 0/25% 100%}
 @keyframes slide{to{translate:-50% 0}}
 .story{position:relative;height:430vh}
+#story{display:none}
+#pstory{height:150vh}
+.pickrow{display:flex;gap:8px;overflow-x:auto;padding:14px 12px 4px;scrollbar-width:none;max-width:980px;margin:0 auto}
+.pickrow .chip{flex:none}
+.pickhint{text-align:center;opacity:.85;padding:16px 12px 0;font-weight:600}
 .stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;overflow:hidden}
 .pick{flex:none;display:flex;gap:8px;overflow-x:auto;padding:calc(env(safe-area-inset-top,0px) + 64px) 12px 8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#0000,#000 14px,#000 calc(100% - 28px),#0000);mask-image:linear-gradient(90deg,#0000,#000 14px,#000 calc(100% - 28px),#0000)}
 .chip{flex:none;min-height:40px;padding:3px 14px;border-radius:99px;box-shadow:inset 0 0 0 1px #fff5;white-space:nowrap}
@@ -133,11 +140,12 @@ footer a{display:inline-block;color:var(--gold);padding:8px 10px}
 </header>
 
 <main>
+<p class="pickhint">পণ্যে ক্লিক করুন — ঢাকনা খুলে অ্যানিমেশন দেখুন</p><div class="pickrow" id="pickrow"></div>
 <section class="story" id="story" aria-label="পণ্যের গল্প"><div class="stick" id="stick">
  <div class="pick" id="pick"></div><div class="cv"><canvas id="sc"></canvas></div><div class="cap" id="scap"></div>
 </div></section>
 
-<section class="sec rv"><div class="stats"><div><b data-n="10">০</b>টি পণ্য</div><div><b data-n="64">০</b>জেলায় ডেলিভারি</div><div><b data-n="200">০</b>গ্রাম মশলার জার</div></div></section>
+<section class="sec rv"><div class="stats"><div><b data-n="13">০</b>টি পণ্য</div><div><b data-n="64">০</b>জেলায় ডেলিভারি</div><div><b data-n="200">০</b>গ্রাম মশলার জার</div></div></section>
 
 <section class="sec rv" id="shop"><h2>দোকান</h2><input id="q" type="search" placeholder="পণ্যের নাম লিখে খুঁজুন" aria-label="পণ্য খুঁজুন"><div class="chips" id="cats"></div><div class="grid" id="grid"></div></section>
 
@@ -145,7 +153,7 @@ footer a{display:inline-block;color:var(--gold);padding:8px 10px}
 
 <section class="sec rv"><h2>সাধারণ প্রশ্ন</h2>
 <details><summary>কীভাবে অর্ডার করব?</summary><p>পণ্য ব্যাগে নিন। ব্যাগ খুলে নাম ও ঠিকানা লিখুন, তারপর “WhatsApp-এ অর্ডার পাঠান” চাপুন।</p></details>
-<details><summary>দাম কত?</summary><p>অর্ডারের মেসেজ পাঠান, বর্তমান দাম WhatsApp-এ জেনে নিন।</p></details>
+<details><summary>দাম কত?</summary><p>কম্বো ৳১,২৫০, চিয়া সিড ৳৯০০, সরিষা ফুলের মধু ৳৮৫০। বাকি পণ্যের দাম WhatsApp-এ জেনে নিন।</p></details>
 <details><summary>কোথায় ডেলিভারি দেন?</summary><p>সারা বাংলাদেশে।</p></details>
 <details><summary>ডেলিভারি চার্জ ও টাকা দেওয়ার নিয়ম?</summary><p>অর্ডার নিশ্চিত করার আগে WhatsApp-এ জেনে নিন।</p></details>
 <details><summary>একাধিক পণ্য একসাথে নেওয়া যাবে?</summary><p>হ্যাঁ। বান্ডল বানান, অথবা একটা একটা করে ব্যাগে যোগ করুন।</p></details>
@@ -174,29 +182,32 @@ footer a{display:inline-block;color:var(--gold);padding:8px 10px}
    bg = পেছনের রং, acc = আলো ও গুঁড়ার রং */
 const WHATSAPP='8801624261796';
 const PRODUCTS=[
-{id:'nuts',name:'প্রিমিয়াম মিক্স নাটস',price:'',size:'৫০০ গ্রাম',desc:'কাজু, কাঠবাদাম, আখরোট, কিশমিশ আর বীজ, এক জারে।',cat:'বাদাম ও খেজুর',bg:'#4a1a22',acc:'#e9a640',kind:'jar',img:'nuts',lid:.14,bits:['almond','cashew','walnut','date6']},
+{id:'nuts',name:'প্রিমিয়াম মিক্স নাটস',price:'',size:'৫০০ গ্রাম',desc:'কাজু, কাঠবাদাম, আখরোট, কিশমিশ আর বীজ, এক জারে।',cat:'বাদাম ও খেজুর',bg:'#4a1a22',acc:'#e9a640',kind:'jar',img:'nuts',thumb:'catMix',lid:.14,bits:['almond','cashew','walnut','date6']},
 {id:'morich',name:'মরিচের গুঁড়া',price:'',size:'২০০ গ্রাম',desc:'ঝাল আর টকটকে রঙের জন্য।',cat:'মশলা',bg:'#550c07',acc:'#f23c14',kind:'jar',img:'morich',lid:.115,dust:1,bits:['chili1','chili2']},
 {id:'holud',name:'হলুদের গুঁড়া',price:'',size:'২০০ গ্রাম',desc:'প্রতিদিনের রান্নার রং আর স্বাদ।',cat:'মশলা',bg:'#4d3300',acc:'#f7b500',kind:'jar',img:'holud',lid:.115,dust:1,bits:['root']},
 {id:'dhonia',name:'ধনিয়ার গুঁড়া',price:'',size:'২০০ গ্রাম',desc:'তরকারিতে সুবাস আনতে।',cat:'মশলা',bg:'#1f2f14',acc:'#a9a24c',kind:'jar',img:'dhonia',lid:.115,dust:1,bits:['leaf']},
 {id:'ajwa',name:'আজওয়া খেজুর',price:'',size:'',desc:'ইফতারে বা সকালের নাস্তায়।',cat:'বাদাম ও খেজুর',bg:'#371418',acc:'#c9783c',kind:'date',img:'ajwa',thumb:'tAjwa',bits:['aj1','aj2','aj3']},
 {id:'gur',name:'পাটালি গুড়',price:'',size:'',desc:'পিঠা, পায়েস আর শীতের সকালের জন্য।',cat:'মধু ও গুড়',bg:'#2b190b',acc:'#dd8d24',kind:'stream',img:'gur',thumb:'tGur'},
-{id:'honey',name:'লিচু ফুলের মধু',price:'',size:'',desc:'চা, রুটি বা শরবতের সাথে।',cat:'মধু ও গুড়',bg:'#330d12',acc:'#ffae14',kind:'stream',bee:1,bits:['drop']},
+{id:'honey',name:'লিচু ফুলের মধু',price:'',size:'',desc:'চা, রুটি বা শরবতের সাথে।',cat:'মধু ও গুড়',bg:'#330d12',acc:'#ffae14',kind:'stream',bee:1,img:'honeyBees',thumb:'catHoney',bits:['drop']},
+{id:'combo',name:'নাট মিক্স ও চিয়া সিড কম্বো',price:'১,২৫০',was:'১,৩৫০',size:'সুপার ফুড কম্বো প্যাকেজ',desc:'নাট মিক্স আর চিয়া সিড একসাথে।',cat:'বাদাম ও খেজুর',bg:'#1f2f14',acc:'#a9c24c',kind:'jar',img:'catCombo',thumb:'catCombo',lid:.1,bits:['almond','cashew']},
+{id:'chia',name:'চিয়া সিড',price:'৯০০',was:'১,০২০',size:'সুপার ফুড চিয়া সিড',desc:'স্মুদি, দই বা পানিতে ভিজিয়ে।',cat:'বাদাম ও খেজুর',bg:'#24333d',acc:'#efe8d6',kind:'jar',img:'catChia',thumb:'catChia',lid:.1,bits:['leaf']},
+{id:'mhoney',name:'সরিষা ফুলের মধু',price:'৮৫০',was:'৯৫০',size:'',desc:'খাঁটি সরিষা ফুলের মধু।',cat:'মধু ও গুড়',bg:'#330d12',acc:'#ffae14',kind:'stream',bee:1,img:'catHoney',thumb:'catHoney',bits:['drop']},
 {id:'jira',name:'জিরা',price:'',size:'',desc:'ভেজে বা বেটে, দুভাবেই।',cat:'মশলা',bg:'#35240f',acc:'#c4965c',kind:'grain',shape:.26},
 {id:'rice',name:'আতপ চালের গুঁড়া',price:'',size:'',desc:'পিঠা বানানোর জন্য।',cat:'আটা ও গুঁড়া',bg:'#24333d',acc:'#efe8d6',kind:'grain',shape:.8},
 {id:'atta',name:'লাল গমের আটা',price:'',size:'',desc:'রুটি আর পরোটার জন্য।',cat:'আটা ও গুঁড়া',bg:'#43200f',acc:'#c98752',kind:'grain',shape:.8}];
 /* ===== পণ্যের তথ্য শেষ ===== */
 
 const CAP={
-jar:['জার ঘুরিয়ে দেখুন|আসল লেবেল, আসল রং।','ঢাকনা খুলছে|স্ক্রল করতে থাকুন।','বাটিতে পড়ছে|জার থেকে সোজা বাটিতে।','বাটি ঘুরছে|রং আর দানা কাছ থেকে দেখুন।'],
-date:['একটা একটা করে|স্ক্রল করলে খেজুর পড়বে।','পড়ছে আজওয়া|একটার পর একটা।','বাটি ভরছে|আরেকটু স্ক্রল করুন।','বাটি ঘুরছে|পছন্দ হলে ব্যাগে নিন।'],
-stream:['সোনালি ধারা|স্ক্রল করলে ধারা নামবে।','ধীরে ধীরে নামছে|স্ক্রল করতে থাকুন।','বাটি ভরছে|আরেকটু বাকি।','বাটি ঘুরছে|পছন্দ হলে ব্যাগে নিন।'],
-grain:['ঝরে পড়ছে|স্ক্রল করতে থাকুন।','বাটিতে জমছে|একটু একটু করে।','বাটি ভরছে|আরেকটু বাকি।','বাটি ঘুরছে|পছন্দ হলে ব্যাগে নিন।']};
+jar:['জার ঘুরিয়ে দেখুন|আসল লেবেল, আসল রং।','ঢাকনা খুলছে|একটু দেখুন।','ভেতরের পণ্য পড়ছে|ঢাকনা খুলে একে একে।','কাছ থেকে দেখুন|রং আর দানা।'],
+date:['একটা একটা করে|খেজুর পড়ছে।','পড়ছে আজওয়া|একটার পর একটা।','জমছে|আরেকটু।','পছন্দ হলে ব্যাগে নিন|নিচে ব্যাগে নেওয়ার বোতাম আছে।'],
+stream:['সোনালি ধারা|ধারা নামছে।','ধীরে ধীরে নামছে|একটু দেখুন।','জমছে|আরেকটু বাকি।','পছন্দ হলে ব্যাগে নিন|নিচে ব্যাগে নেওয়ার বোতাম আছে।'],
+grain:['ঝরে পড়ছে|একটু দেখুন।','জমছে|একটু একটু করে।','জমছে|আরেকটু বাকি।','পছন্দ হলে ব্যাগে নিন|নিচে ব্যাগে নেওয়ার বোতাম আছে।']};
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=v=>v<0?0:v>1?1:v;
-const info=p=>[p.size,p.price&&'৳'+p.price].filter(Boolean).join(', ')||'দাম মেসেজে জানুন';
+const info=p=>[p.size,p.price&&('৳'+p.price+(p.was?' (আগে ৳'+p.was+')':''))].filter(Boolean).join(', ')||'দাম মেসেজে জানুন';
 const nf=s=>s.normalize('NFD').trim(),loose=s=>nf(s).replace(/\u0981/g,'');
 /* যুক্তবর্ণ না ভেঙে অক্ষর আলাদা করা */
 const letters=s=>s.match(/[\u0980-\u09FF](?:\u09CD[\u200C\u200D]?[\u0980-\u09FF]|[\u0981-\u0983\u09BC\u09BE-\u09CC\u09D7])*|[^]/g);
@@ -215,11 +226,7 @@ function turn(x,im,from,to,dx,dy,dw,dh,ang){const sy=from*im.height,sh=(to-from)
 const slotAt=(s,cx,cy,R,rot)=>[cx+s.r*R*.8*Math.cos(s.a+rot),cy+s.r*R*.2*Math.sin(s.a+rot)-(1-s.r)*R*.34+s.j*R*.06];
 function mound(x,cx,cy,R,f,col,rot){if(f<.02)return;x.fillStyle=col;x.beginPath();x.ellipse(cx,cy,R*.92,R*.25,0,0,Math.PI);x.bezierCurveTo(cx-R*.45,cy-R*.85*f,cx+R*.45,cy-R*.85*f,cx+R*.92,cy);x.fill();
  for(let k=0;k<110;k++){const s=SL[k];dot(x,cx+s.r*Math.cos(s.a+rot)*R*.55,cy+s.r*Math.sin(s.a+rot)*R*.16*f-R*.2*f,1.3,k%2?'#0003':'#fff5')}}
-function bowl(x,cx,cy,R,rot,inside){dot(x,cx,cy+R*.72,R*.8,'#0008',.14);dot(x,cx,cy,R,'#3d2408',.3);inside();
- const g=x.createLinearGradient(cx-R,0,cx+R,0);['#52340c','#edc978','#9c7128','#d3a550','#432a08'].forEach((c,i)=>g.addColorStop(i/4,c));
- x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,R,R*.3,0,0,Math.PI);x.bezierCurveTo(cx-R*.85,cy+R,cx+R*.85,cy+R,cx+R,cy);x.fill();
- x.strokeStyle='#ffe6a6';x.lineWidth=3;x.beginPath();x.ellipse(cx,cy,R,R*.3,0,0,Math.PI);x.stroke();
- for(let i=0;i<16;i++){const a=rot+i*.3927,s=Math.sin(a);if(s>0)dot(x,cx+R*.86*Math.cos(a),cy+R*.26*s+R*.23,R*.02+R*.025*s,'#ffedb9')}}
+function bowl(x,cx,cy,R,rot,inside){dot(x,cx,cy+R*.55,R*.85,'#0008',.14);inside()}
 function full(x,p,cx,cy,R,rot){if(p.kind=='stream')dot(x,cx,cy+2,R*.92,p.acc,.27);else if(p.shape>.5)mound(x,cx,cy,R,1,p.acc,rot);
  else SL.slice(0,140).map((s,k)=>[...slotAt(s,cx,cy,R,rot),k]).sort((a,b)=>a[1]-b[1]).forEach(([X,Y,k])=>dot(x,X,Y,R*.075,k%3?p.acc:'#8d6434',.28,SL[k].a+rot))}
 function drop(x,cx,cy,s){const g=x.createRadialGradient(cx-s*.14,cy,s*.04,cx,cy+s*.1,s*.56);g.addColorStop(0,'#fff0b0');g.addColorStop(.45,'#ffae14');g.addColorStop(1,'#8d3f00');x.fillStyle=g;x.beginPath();x.moveTo(cx,cy-s*.56);x.bezierCurveTo(cx+s*.08,cy-s*.3,cx+s*.34,cy-s*.08,cx+s*.34,cy+s*.14);x.arc(cx,cy+s*.14,s*.34,0,Math.PI);x.bezierCurveTo(cx-s*.34,cy-s*.08,cx-s*.08,cy-s*.3,cx,cy-s*.56);x.fill();dot(x,cx-s*.15,cy+s*.06,s*.06,'#fffb',1.9,.5)}
@@ -257,7 +264,7 @@ function cap(el,i,g){const p=PRODUCTS[i],n=Math.min(3,g*4|0),key=i+'-'+n;if(el.d
 const backdrop=p=>`radial-gradient(circle at 50% 45%,${p.acc}40,transparent 62%),${p.bg}`;
 
 /* Hero */
-let cur=0,prevBg=PRODUCTS[0].bg,trans=1,dir=1,parts=[],bt,mx=0,T=[],st=0,sm=0,ppi=-1,psm=0,cat='সব';
+let ppT0=0,cur=0,prevBg=PRODUCTS[0].bg,trans=1,dir=1,parts=[],bt,mx=0,T=[],st=0,sm=0,ppi=-1,psm=0,cat='সব';
 const H=$('#hero');
 function seed(){const p=PRODUCTS[cur],fall=['date','stream','grain'].includes(p.kind),n=p.id=='nuts'?10:p.kind=='date'?7:6;
  parts=Array.from({length:40},(_,k)=>{const z=.25+Math.random(),img=p.bits&&k<n?p.bits[k%p.bits.length]:'';return{x:img?(k%2?.01+Math.random()*.15:.84+Math.random()*.15):Math.random(),y:img?(k+.5)/n*innerHeight:Math.random()*innerHeight,z,r:Math.random()*6,s:(Math.random()-.5)*.02,v:(fall?.45:-.3)*z,img}})}
@@ -290,9 +297,9 @@ function pickStory(i){st=i;const p=PRODUCTS[i];$('#stick').style.background=back
 function bowlThumb(p){const c=document.createElement('canvas');c.width=c.height=480;const x=c.getContext('2d');if(p.bee)drop(x,240,150,200);bowl(x,240,p.bee?330:270,180,.3,()=>full(x,p,240,p.bee?330:270,180,.3));return c.toDataURL('image/png')}
 function grid(){const v=$('#q').value,key=p=>p.name+' '+p.cat,m=PRODUCTS.some(p=>nf(key(p)).includes(nf(v)))?nf:loose,q=m(v);
  $('#grid').innerHTML=PRODUCTS.map((p,i)=>(cat=='সব'||p.cat==cat)&&m(key(p)).includes(q)?`<article class="card" style="--c:${p.bg}"><button class="pic" data-open="${i}" aria-label="${p.name} বিস্তারিত"><img ${p.thumb?'class="cover"':''} src="${T[i]}" alt="${p.name}"></button><h3>${p.name}</h3><small>${info(p)}</small><button class="btn" data-add="${i}">ব্যাগে নিন</button></article>`:'').join('')||'<p>এই নামে কিছু পাওয়া যায়নি। অন্য নামে খুঁজুন।</p>'}
-let cart={};try{cart=JSON.parse(localStorage.getItem('ka-bag'))||{}}catch(e){}
+let cart={};try{localStorage.removeItem('ka-bag');localStorage.removeItem('kx-cart')}catch(e){}
 const inBag=()=>PRODUCTS.map((p,i)=>[p,i,cart[p.id]|0]).filter(e=>e[2]>0);
-function paint(){try{localStorage.setItem('ka-bag',JSON.stringify(cart))}catch(e){}
+function paint(){try{localStorage.removeItem('ka-bag')}catch(e){}
  const E=inBag();
  $('#bag').innerHTML=E.slice(-3).map(e=>`<img src="${T[e[1]]}" alt="">`).join('')+`<b>ব্যাগ ${bn(E.reduce((a,e)=>a+e[2],0))}</b>`;
  $('#items').innerHTML=E.map(([p,i,q])=>`<div class="row"><img src="${T[i]}" alt=""><span>${p.name}<br><small>${info(p)}</small></span><button data-q="${p.id}" data-d="-1" aria-label="কমান">−</button><b>${bn(q)}</b><button data-q="${p.id}" data-d="1" aria-label="বাড়ান">+</button></div>`).join('')||'<p>ব্যাগ খালি। দোকান থেকে পণ্য যোগ করুন।</p>';
@@ -309,7 +316,7 @@ function add(i,from){const p=PRODUCTS[i];cart[p.id]=(cart[p.id]|0)+1;paint();nav
 
 /* Product পাতা ও page transition */
 function wipe(col,fn){if(still)return fn();const c=$('#cur');c.style.background=col;c.animate([{transform:'translateY(0)'},{transform:'translateY(-125vh)',offset:.5},{transform:'translateY(-265vh)'}],{duration:1100,easing:'ease-in-out'});setTimeout(fn,550)}
-function openPP(i){const p=PRODUCTS[i];wipe(p.acc,()=>{ppi=i;psm=0;$('#pp').style.display='block';$('#pp').scrollTop=0;$('#pstick').style.background=backdrop(p);$('#pname').textContent=p.name;$('#pdesc').innerHTML=`${p.desc}<br><b>${info(p)}</b>`;$('#pcap').dataset.k='';document.body.style.overflow='hidden';try{history.pushState({pp:1},'')}catch(e){}})}
+function openPP(i){const p=PRODUCTS[i];wipe(p.acc,()=>{ppi=i;psm=0;ppT0=performance.now();$('#pp').style.display='block';$('#pp').scrollTop=0;$('#pstick').style.background=backdrop(p);$('#pname').textContent=p.name;$('#pdesc').innerHTML=`${p.desc}<br><b>${info(p)}</b>`;$('#pcap').dataset.k='';document.body.style.overflow='hidden';try{history.pushState({pp:1},'')}catch(e){}})}
 function closePP(){ppi=-1;wipe('#f2bd55',()=>{$('#pp').style.display='none';document.body.style.overflow=''})}
 $('#back').onclick=()=>history.state&&history.state.pp?history.back():closePP();
 addEventListener('popstate',()=>{if(ppi>=0)closePP()});
@@ -348,7 +355,7 @@ const rev=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
 $$('.rv').forEach(e=>rev.observe(e));
 const progress=(sec,stick)=>{const r=sec.getBoundingClientRect();return clamp(-r.top/(r.height-stick.offsetHeight))};
 function loop(t){requestAnimationFrame(loop);
- if(ppi>=0){psm+=(progress($('#pstory'),$('#pstick'))-psm)*(still?1:.15);scene($('#pc'),ppi,psm,t);cap($('#pcap'),ppi,psm);return}
+ if(ppi>=0){const target=still?1:clamp((t-ppT0)/4200);psm+=(target-psm)*(still?1:.08);scene($('#pc'),ppi,psm,t);cap($('#pcap'),ppi,psm);return}
  if(vis.hero)hero(t);
  if(vis.story){sm+=(progress($('#story'),$('#stick'))-sm)*(still?1:.15);scene($('#sc'),st,sm,t);cap($('#scap'),st,sm)}}
 
@@ -360,6 +367,7 @@ $('#skip').onclick=done;
 function boot(){T=PRODUCTS.map(p=>p.thumb?IMG[p.thumb]:p.kind=='jar'?IMG[p.img]:bowlThumb(p));
  $('#cats').innerHTML=['সব',...new Set(PRODUCTS.map(p=>p.cat))].map((c,i)=>`<button class="chip ${i?'':'on'}" data-cat="${c}">${c}</button>`).join('');
  $('#pick').innerHTML=PRODUCTS.map((p,i)=>`<button class="chip" data-st="${i}">${p.name}</button>`).join('');
+ $('#pickrow').innerHTML=PRODUCTS.map((p,i)=>`<button class="chip" data-open="${i}">${p.name}</button>`).join('');
  $('#bundle').innerHTML=PRODUCTS.map((p,i)=>`<button class="chip" data-bd="${i}">${p.name}</button>`).join('');
  grid();paint();show(0);trans=1;ready=true;if(still)done();requestAnimationFrame(loop)}
 Promise.race([Promise.all([...Object.values(IM).map(i=>i.decode().catch(()=>{}))]),new Promise(r=>setTimeout(r,4000))]).then(boot);
@@ -407,7 +415,7 @@ body{padding-bottom:var(--bnh)}
 <script>
 (function start(){
 const CFG={ /* EDIT HERE: real values only */
- price:{},   // 'পণ্যের নাম':'৳...'
+ price:{'নাট মিক্স ও চিয়া সিড কম্বো':'৳১,২৫০ (আগে ৳১,৩৫০)','চিয়া সিড':'৳৯০০ (আগে ৳১,০২০)','সরিষা ফুলের মধু':'৳৮৫০ (আগে ৳৯৫০)'},
  weight:{},  // 'পণ্যের নাম':'... গ্রাম'
  delivery:'সারা বাংলাদেশে, চার্জ WhatsApp-এ জানুন',
  cod:'ক্যাশ অন ডেলিভারি: WhatsApp-এ জানুন',
@@ -456,7 +464,7 @@ const paint=()=>{const flat=hi.classList.contains('poster'),r=flat?a/4:a,t=`pers
 stage.onpointerdown=e=>{e.stopPropagation();moved=0;d={x:e.clientX,a};stage.setPointerCapture(e.pointerId)};
 stage.onpointermove=e=>{if(!d)return;const x=e.clientX-d.x;moved=Math.max(moved,Math.abs(x));a=Math.max(-38,Math.min(38,d.a+x/4));paint()};
 stage.onpointerup=e=>{e.stopPropagation();d=null};stage.onpointercancel=()=>d=null;
-stage.onclick=e=>{e.stopPropagation();if(moved<6){zoom.firstChild.src=hi.src;zoom.classList.add('on')}};
+stage.onclick=e=>{e.stopPropagation();if(moved<6)$('#hopen').click()};
 hi.addEventListener('load',paint);addEventListener('resize',paint);setTimeout(paint,300);
 
 /* liquid wipe in the product's own colour */
@@ -470,7 +478,7 @@ const wipe=()=>{if(still)return;const c=lq.getContext('2d'),W=lq.width=hero.clie
 
 /* exploded view */
 const X=el('section',{className:'sec'},'<h2>খুলে দেখুন</h2><div class="kx-x"><img alt=""></div><button class="btn line">আলাদা করুন বা জোড়া দিন</button>');
-$('#story').after(X);
+X.style.display='none';$('#story').after(X);
 const box=X.querySelector('.kx-x'),xi=box.querySelector('img');
 [[0,-182],[-108,-96],[108,-58],[-108,84],[108,134]].forEach(([x,y])=>box.append(el('div',{className:'kx-c',style:`--x:calc(${Math.sign(x)} * min(108px,29vw));--y:${y}px`})));
 for(let i=0;i<14;i++){const r=i*.449,R=110+i%3*22;box.append(el('i',{className:'kx-g',style:`--x:${Math.cos(r)*R|0}px;--y:${Math.sin(r)*R*1.3|0}px`}))}
@@ -529,9 +537,7 @@ nav.onclick=e=>{const k=e.target.dataset.k;if(k==null)return;if(k==4)return bag.
 /* cart survives reload */
 const num=s=>+s.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c));
 const rows=()=>$$('#items .row').map(r=>{const t=r.textContent,p=P.find(p=>t.includes(p.name));return p&&[p.name,num((t.replace(p.name,'').match(/[\d০-৯]+/)||['1'])[0])]}).filter(Boolean);
-const saved=load('kx-cart');
-if(saved.length&&!$('#items .row')){document.body.classList.add('kx-quiet');saved.forEach(([n,k])=>add(n,Math.min(k,20)));$('#cart').classList.remove('on');setTimeout(()=>document.body.classList.remove('kx-quiet'),2500)}
-new MutationObserver(()=>save('kx-cart',rows())).observe($('#items'),{childList:true,subtree:true,characterData:true});
+try{localStorage.removeItem('kx-cart')}catch{}
 })();
 </script>
 <!--/kx-->
