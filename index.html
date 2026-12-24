@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>খাঁটি আমেজ — মশলা, আজওয়া খেজুর, পাটালি গুড়, মধু ও মিক্স নাটস</title>
+<!-- ka-v3 real-photos --><title>খাঁটি আমেজ — মশলা, আজওয়া খেজুর, পাটালি গুড়, মধু ও মিক্স নাটস</title>
 <meta name="description" content="খাঁটি আমেজ থেকে হলুদ, মরিচ ও ধনিয়ার গুঁড়া, আজওয়া খেজুর, পাটালি গুড়, লিচু ফুলের মধু আর মিক্স নাটস অর্ডার করুন WhatsApp-এ। সারা বাংলাদেশে ডেলিভারি।">
 <meta name="keywords" content="খাঁটি আমেজ, হলুদের গুঁড়া, মরিচের গুঁড়া, ধনিয়ার গুঁড়া, আজওয়া খেজুর, পাটালি গুড়, লিচু ফুলের মধু, মিক্স নাটস">
 <meta property="og:title" content="খাঁটি আমেজ"><meta property="og:description" content="মশলা, খেজুর, গুড়, মধু ও বাদাম। WhatsApp-এ অর্ডার।"><meta property="og:locale" content="bn_BD">
@@ -182,13 +182,13 @@ footer a{display:inline-block;color:var(--gold);padding:8px 10px}
    bg = পেছনের রং, acc = আলো ও গুঁড়ার রং */
 const WHATSAPP='8801624261796';
 const PRODUCTS=[
-{id:'nuts',name:'প্রিমিয়াম মিক্স নাটস',price:'',size:'৫০০ গ্রাম',desc:'কাজু, কাঠবাদাম, আখরোট, কিশমিশ আর বীজ, এক জারে।',cat:'বাদাম ও খেজুর',bg:'#4a1a22',acc:'#e9a640',kind:'jar',img:'nuts',thumb:'catMix',lid:.14,bits:['almond','cashew','walnut','date6']},
+{id:'nuts',name:'প্রিমিয়াম মিক্স নাটস',price:'',size:'৫০০ গ্রাম',desc:'কাজু, কাঠবাদাম, আখরোট, কিশমিশ আর বীজ, এক জারে।',cat:'বাদাম ও খেজুর',bg:'#4a1a22',acc:'#e9a640',kind:'jar',img:'nuts',thumb:'nuts',lid:.14,bits:['almond','cashew','walnut','date6']},
 {id:'morich',name:'মরিচের গুঁড়া',price:'',size:'২০০ গ্রাম',desc:'ঝাল আর টকটকে রঙের জন্য।',cat:'মশলা',bg:'#550c07',acc:'#f23c14',kind:'jar',img:'morich',thumb:'chilliPhoto',lid:.115,dust:1,bits:['chili1','chili2']},
 {id:'holud',name:'হলুদের গুঁড়া',price:'',size:'২০০ গ্রাম',desc:'প্রতিদিনের রান্নার রং আর স্বাদ।',cat:'মশলা',bg:'#4d3300',acc:'#f7b500',kind:'jar',img:'holud',lid:.115,dust:1,bits:['root']},
 {id:'dhonia',name:'ধনিয়ার গুঁড়া',price:'',size:'২০০ গ্রাম',desc:'তরকারিতে সুবাস আনতে।',cat:'মশলা',bg:'#1f2f14',acc:'#a9a24c',kind:'jar',img:'dhonia',lid:.115,dust:1,bits:['leaf']},
 {id:'ajwa',name:'আজওয়া খেজুর',price:'',size:'',desc:'ইফতারে বা সকালের নাস্তায়।',cat:'বাদাম ও খেজুর',bg:'#371418',acc:'#c9783c',kind:'date',img:'ajwa',thumb:'tAjwa',bits:['aj1','aj2','aj3']},
 {id:'gur',name:'পাটালি গুড়',price:'',size:'',desc:'পিঠা, পায়েস আর শীতের সকালের জন্য।',cat:'মধু ও গুড়',bg:'#2b190b',acc:'#dd8d24',kind:'stream',img:'gur',thumb:'tGur'},
-{id:'honey',name:'লিচু ফুলের মধু',price:'',size:'',desc:'চা, রুটি বা শরবতের সাথে।',cat:'মধু ও গুড়',bg:'#330d12',acc:'#ffae14',kind:'jar',bee:1,img:'honeyBees',lid:.08,thumb:'catHoney',bits:['drop']},
+{id:'honey',name:'লিচু ফুলের মধু',price:'',size:'',desc:'চা, রুটি বা শরবতের সাথে।',cat:'মধু ও গুড়',bg:'#330d12',acc:'#ffae14',kind:'jar',bee:1,img:'honeyBees',lid:.08,thumb:'honeyBees',bits:['drop']},
 {id:'combo',name:'নাট মিক্স ও চিয়া সিড কম্বো',price:'১,২৫০',was:'১,৩৫০',size:'সুপার ফুড কম্বো প্যাকেজ',desc:'নাট মিক্স আর চিয়া সিড একসাথে।',cat:'বাদাম ও খেজুর',bg:'#1f2f14',acc:'#a9c24c',kind:'jar',img:'catCombo',thumb:'catCombo',lid:.1,bits:['almond','cashew']},
 {id:'chia',name:'চিয়া সিড',price:'৯০০',was:'১,০২০',size:'সুপার ফুড চিয়া সিড',desc:'স্মুদি, দই বা পানিতে ভিজিয়ে।',cat:'বাদাম ও খেজুর',bg:'#24333d',acc:'#efe8d6',kind:'jar',img:'catChia',thumb:'catChia',lid:.1,bits:['leaf']},
 {id:'mhoney',name:'সরিষা ফুলের মধু',price:'৮৫০',was:'৯৫০',size:'',desc:'খাঁটি সরিষা ফুলের মধু।',cat:'মধু ও গুড়',bg:'#330d12',acc:'#ffae14',kind:'jar',bee:1,img:'catHoney',lid:.08,thumb:'catHoney',bits:['drop']},
@@ -290,19 +290,19 @@ function pickStory(i){st=i;const p=PRODUCTS[i];$('#stick').style.background=back
 /* দোকান ও ব্যাগ */
 function bowlThumb(p){return IMG[p.thumb||p.img]||''}
 function grid(){const v=$('#q').value,key=p=>p.name+' '+p.cat,m=PRODUCTS.some(p=>nf(key(p)).includes(nf(v)))?nf:loose,q=m(v);
- $('#grid').innerHTML=PRODUCTS.map((p,i)=>(cat=='সব'||p.cat==cat)&&m(key(p)).includes(q)?`<article class="card" style="--c:${p.bg}"><button class="pic" data-open="${i}" aria-label="${p.name} বিস্তারিত"><img ${p.thumb?'class="cover"':''} src="${T[i]}" alt="${p.name}"></button><h3>${p.name}</h3><small>${info(p)}</small><button class="btn" data-add="${i}">ব্যাগে নিন</button></article>`:'').join('')||'<p>এই নামে কিছু পাওয়া যায়নি। অন্য নামে খুঁজুন।</p>'}
+ $('#grid').innerHTML=PRODUCTS.map((p,i)=>(cat=='সব'||p.cat==cat)&&m(key(p)).includes(q)?`<article class="card" style="--c:${p.bg}"><button class="pic" data-open="${i}" aria-label="${p.name} বিস্তারিত"><img ${p.thumb?'class="cover"':''} onerror="this.onerror=null;this.src=IMG[PRODUCTS[${i}].img]" src="${T[i]}" alt="${p.name}"></button><h3>${p.name}</h3><small>${info(p)}</small><button class="btn" data-add="${i}">ব্যাগে নিন</button></article>`:'').join('')||'<p>এই নামে কিছু পাওয়া যায়নি। অন্য নামে খুঁজুন।</p>'}
 let cart={};try{localStorage.removeItem('ka-bag');localStorage.removeItem('kx-cart')}catch(e){}
 const inBag=()=>PRODUCTS.map((p,i)=>[p,i,cart[p.id]|0]).filter(e=>e[2]>0);
 function paint(){try{localStorage.removeItem('ka-bag')}catch(e){}
  const E=inBag();
- $('#bag').innerHTML=E.slice(-3).map(e=>`<img src="${T[e[1]]}" alt="">`).join('')+`<b>ব্যাগ ${bn(E.reduce((a,e)=>a+e[2],0))}</b>`;
+ $('#bag').innerHTML=E.slice(-3).map(e=>`<img onerror="this.style.display='none'" src="${T[e[1]]}" alt="">`).join('')+`<b>ব্যাগ ${bn(E.reduce((a,e)=>a+e[2],0))}</b>`;
  $('#items').innerHTML=E.map(([p,i,q])=>`<div class="row"><img src="${T[i]}" alt=""><span>${p.name}<br><small>${info(p)}</small></span><button data-q="${p.id}" data-d="-1" aria-label="কমান">−</button><b>${bn(q)}</b><button data-q="${p.id}" data-d="1" aria-label="বাড়ান">+</button></div>`).join('')||'<p>ব্যাগ খালি। দোকান থেকে পণ্য যোগ করুন।</p>';
  $('#wa').style.display=E.length?'':'none';link()}
 function link(){const lines=inBag().map(([p,i,q])=>`• ${p.name}${p.size?' ('+p.size+')':''} × ${bn(q)}`).join('\n');
  $('#wa').href=`https://wa.me/${WHATSAPP}?text=`+encodeURIComponent(`আসসালামু আলাইকুম, খাঁটি আমেজ থেকে অর্ডার করতে চাই:\n${lines}\n\nনাম: ${$('#nm').value}\nঠিকানা: ${$('#ad').value}\n\nদাম ও ডেলিভারি চার্জ জানাবেন।`)}
 let tm;function toast(html){const e=$('#toast');e.innerHTML=html;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),2200)}
 function add(i,from){const p=PRODUCTS[i];cart[p.id]=(cart[p.id]|0)+1;paint();navigator.vibrate&&navigator.vibrate(25);
- toast(`<img src="${T[i]}" alt=""><span>${p.name} ব্যাগে যোগ হলো</span>`);
+ toast(`<img onerror="this.style.display='none'" src="${T[i]}" alt=""><span>${p.name} ব্যাগে যোগ হলো</span>`);
  if(still||!from)return;const a=from.getBoundingClientRect(),b=$('#bag').getBoundingClientRect(),m=new Image();m.src=T[i];
  const x0=a.left+a.width/2,y0=a.top+a.height/2,dx=b.left+b.width/2-x0,dy=b.top+b.height/2-y0;
  m.style.cssText=`position:fixed;z-index:90;pointer-events:none;width:84px;height:106px;object-fit:contain;left:${x0-42}px;top:${y0-53}px`;document.body.append(m);
